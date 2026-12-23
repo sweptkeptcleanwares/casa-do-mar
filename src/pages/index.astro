@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../config';
+
+const entries = (await getCollection('journal')).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title={SITE.title}>
+  <section class="hero">
+    <p class="kicker">a slow journal</p>
+    <h1>Casa <span>do</span> Mar</h1>
+    <p class="sub">Notes on sun, salt & simple things — food from the market, light on old tiles, and life lived at the pace of the tide.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="entry-list">
+    {entries.map((entry) => (
+      <a class="entry" href={`/journal/${entry.id}/`}>
+        <p class="entry-meta">{fmt(entry.data.date)}</p>
+        <h2>{entry.data.title}</h2>
+        <p class="entry-desc">{entry.data.description}</p>
+        <span class="read">Read the entry →</span>
+      </a>
+    ))}
+  </section>
+</Base>
