@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { products } from '../data/products';
+import { SITE } from '../config';
+
+const STORE = 'https://sweptandkept.myshopify.com';
+---
+
+<Base title={`Shop — ${SITE.title}`} description="Cleanwares worth owning — hand-picked for a Portuguese-standard home.">
+  <section class="hero hero-compact">
+    <p class="kicker">the cleanwares shelf</p>
+    <h1>Shop<span>.</span></h1>
+    <p class="sub">A short, honest list: only tools that earn their place under the sink.</p>
+    <div class="rule"></div>
+  </section>
+
+  <section class="shop-grid">
+    {products.map((p) => (
+      <article class="product-card">
+        <div class="tile-border"></div>
+        <h2>{p.name}</h2>
+        <p class="blurb">{p.blurb}</p>
+        <p class="why"><em>Why it's kept:</em> {p.why}</p>
+        <div class="product-foot">
+          <span class="price">{p.price}</span>
+          <a class="buy" href={p.link} target="_blank" rel="noopener">
+            View in shop →
+          </a>
+        </div>
+        <a
+          class="pin"
+          href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent('https://sweptkept.pages.dev/shop/')}&description=${encodeURIComponent(p.name + ' — ' + p.blurb + ' via Swept & Kept')}`}
+          target="_blank" rel="noopener"
+        >📌 Pin it</a>
+      </article>
+    ))}
+  </section>
+
+  <section class="shop-cta">
+    <a class="cta-button" href={STORE} target="_blank" rel="noopener">
+      Visit the full shop →
+    </a>
+    <p class="cta-note">All orders, shipping & checkout live in our Shopify store.</p>
+  </section>
+</Base>
