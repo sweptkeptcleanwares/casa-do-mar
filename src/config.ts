@@ -1,11 +1,12 @@
 export const SITE = {
-  title: 'Casa do Mar',
-  tagline: 'a slow journal of sun, salt & simple things',
+  title: 'Swept & Kept',
+  tagline: 'cleanwares for a portuguese-standard home',
   description:
-    'A slow Mediterranean journal — notes on coastal living, food, light and the sea. Written from the edge of the water.',
+    'Swept & Kept is a Portuguese-style cleaning journal and shop — honest tools, spotless tile, lemon-fresh rooms, and the products actually worth buying.',
 };
 
 export const NAV = [
   { label: 'Journal', href: '/' },
+  { label: 'Shop', href: '/shop' },
   { label: 'About', href: '/about' },
 ];
