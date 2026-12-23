@@ -24,7 +24,7 @@ const currentPath = Astro.url.pathname;
   </head>
   <body>
     <header class="site-header">
-      <a class="wordmark" href="/">Casa <em>do</em> Mar</a>
+      <a class="wordmark" href="/">Swept <em>&</em> Kept</a>
       <nav>
         {NAV.map((item) => (
           <a href={item.href} class={currentPath === item.href ? 'active' : ''}>
@@ -39,9 +39,14 @@ const currentPath = Astro.url.pathname;
     </main>
 
     <footer class="site-footer">
-      <p class="footer-word">Casa do Mar</p>
+      <p class="footer-word">Swept & Kept</p>
       <p class="footer-line">{SITE.tagline}</p>
-      <p class="footer-copy">© {new Date().getFullYear()} — written slowly, by the sea.</p>
+      <p class="footer-copy">
+        © {new Date().getFullYear()} Swept & Kept — clean to a Portuguese standard.
+      </p>
+      <p class="footer-note">
+        Some links lead to our own shop. We only recommend what we use on our own tiles.
+      </p>
     </footer>
   </body>
 </html>
