@@ -1,0 +1,14 @@
+{
+  "name": "casa-do-mar",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "A slow Mediterranean journal — Astro blog deployed on Cloudflare Pages",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.1.0"
+  }
+}
