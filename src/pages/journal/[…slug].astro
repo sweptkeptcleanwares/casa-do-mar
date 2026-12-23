@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('journal');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const fmt = (d: Date) =>
+  d.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+---
+
+<Base title={`${entry.data.title} — Casa do Mar`} description={entry.data.description}>
+  <article>
+    <header class="article-header">
+      <p class="entry-meta">{fmt(entry.data.date)}</p>
+      <h1>{entry.data.title}</h1>
+    </header>
+    <div class="article-body">
+      <Content />
+    </div>
+  </article>
+  <a class="back-link" href="/">← Back to the journal</a>
+</Base>
