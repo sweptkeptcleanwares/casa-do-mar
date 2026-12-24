@@ -1,24 +1,19 @@
 ---
 title: "The Sunday Reset"
-description: "One hour, six moves, and the house carries itself all week."
+description: "A simple one-hour Sunday cleaning routine for a fresh, well-kept home all week."
 date: 2026-12-23
 ---
 
-In most Portuguese houses, the big clean doesn't happen every day. It happens once,
-properly, and then it is *kept* — touched up in minutes, never rescued.
+A well-kept home doesn't need an entire day of cleaning. Sometimes, an hour and a little intention are enough.
 
-That's the whole philosophy of the Sunday Reset: one focused hour so the rest of the
-week needs almost nothing.
+- **10 minutes:** Open the windows if the weather allows, straighten the bedrooms and gather the laundry.
+- **15 minutes:** Clear and wash the kitchen counters, finish the dishes and wipe down the sink.
+- **15 minutes:** Refresh the bathroom, clean the mirror and wipe frequently touched surfaces.
+- **15 minutes:** Dust, vacuum and mop where needed.
+- **5 minutes:** Put out fresh towels and tidy away your cleaning supplies.
 
-**The six moves, in order:**
+Keep a set of [Striped Kitchen Cloths](https://sweptandkept.myshopify.com/products/microfiber-kitchen-towels-super-absorbent-quick-dry-striped-thickened-cleaning-rags-reusable-dish-cloths-for-dishes-sink) and a [Bamboo Sink Brush](https://sweptandkept.myshopify.com/products/bamboo-dish-scrub-brush-soap-dish-kitchen-wooden-dish-scrubber-cleaning-brush-for-washing-dish-cast-iron-pan-pot) within reach. The easier your tools are to access, the easier your habits are to keep.
 
-1. Open every window. Fresh air is a cleaning product.
-2. Floors first in the bedrooms, last in the kitchen.
-3. Bathroom: spray everything, then start with the mirror while it works.
-4. Grout lines get ten dedicated minutes with a detail brush. This is the part people skip. It is the part that matters.
-5. Kitchen counters cleared, scrubbed, dried — *dried*, that's the shine.
-6. One lemon half down the sink disposal. The house smells clean even when nothing else is happening.
+And when the hour is over, let it be over.
 
-> A clean house isn't maintained daily. It's reset weekly and kept gently.
-
-An hour on Sunday. Ten minutes any other day. That's the entire system.
+*Pouco a pouco* — little by little.
