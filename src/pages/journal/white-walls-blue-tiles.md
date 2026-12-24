@@ -1,19 +1,20 @@
 ---
 title: "White Walls, Blue Tiles"
-description: "A short love letter to azulejos and the houses that wear them."
+description: "Inspired by Portuguese azulejos: simple, gentle cleaning habits for beautiful tiles, mirrors and glass."
 date: 2026-11-08
 ---
 
-Every street here keeps a small museum you might walk past: a plate of blue-and-white
-tile screwed to a wall, naming a house after the sea it can't see from here.
+Portugal's beautiful *azulejos* are a reminder that functional spaces can be beautiful, too.
 
-*Casa do Mar. Casa dos Azulejos.*
+A thoughtfully kept kitchen or bathroom doesn't need expensive renovations. Often, it simply needs a little care.
 
-The names are not aspirations. They are just true, in the way that only very old
-decorations can afford to be. The paint on the wall is fresh; the tiles beneath the
-name have survived every winter the paint remembers.
+- Dust modern tiles before washing them.
+- Use a gentle, surface-appropriate cleaner.
+- Wipe away water droplets to reduce visible water marks.
+- Avoid abrasive tools and strong cleaners on decorative or antique tiles. Seek specialist advice for historic finishes.
 
-When people ask why the houses here are so white, I give the usual answers — heat,
-light, tradition. But standing in the shade of a bougainvillea this afternoon I thought
-of another one: the white is an admission. It lets the flower be loud and the tile be
-quiet and the sky take all the credit.
+Our [Everyday Microfiber Cloths](https://sweptandkept.myshopify.com/products/microfiber-cleaning-cloths-for-bicycle-car-kitchen-towel-absorbent-soft-and-stain-removing-cloth-reusable-cleaning-towels) are a simple everyday companion, while our [Glass Cleaning Pads](https://sweptandkept.myshopify.com/products/6-pcs-glass-scale-magic-cleaning-brush-powerful-water-scale-water-stain-remover-multifunctional-window-glass-cleaning-tool) can help maintain compatible mirrors and glass. Always test first, and keep abrasive pads away from decorative tiles.
+
+There is elegance in taking care of what we already own.
+
+*Com carinho, Swept & Kept.*
