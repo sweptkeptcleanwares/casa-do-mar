@@ -6,6 +6,8 @@ date: 2026-12-25
 
 There's something lovely about a casa arejada: fresh air, clean linens and a home that feels quietly cared for. These five light botanical mists borrow their inspiration from Portugal's coastline, without essential oils or added perfume.
 
+The ingredient photos are for illustration; follow the written quantities.
+
 **A note for pet parents:** The fresh plants below are listed by the ASPCA as non-toxic to dogs and cats. That does not establish their safety when inhaled as a homemade spray. These are not veterinary-tested formulations. Ask your veterinarian before introducing them into a shared home, particularly if your pet has respiratory sensitivities. Skip the mist if your veterinarian does not approve.
 
 ## 1. Jardim de São Miguel
@@ -16,6 +18,10 @@ There's something lovely about a casa arejada: fresh air, clean linens and a hom
 - 1 tablespoon pesticide-free, food-grade rose petals
 - 2 fresh lemon balm leaves
 
+<figure style="margin: 1.5rem 0 2rem;">
+  <img src="/img/posts/room-mist-ingredients-sao-miguel.webp" alt="A glass of water, pink rose petals and fresh lemon balm leaves on a coastal stone counter" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
+</figure>
+
 ## 2. Brisa da Ericeira
 
 *Fresh, green and herbaceous, like a seaside garden.*
@@ -23,6 +29,10 @@ There's something lovely about a casa arejada: fresh air, clean linens and a hom
 - 1 cup distilled water
 - 1 small sprig of rosemary
 - 2 fresh lemon balm leaves
+
+<figure style="margin: 1.5rem 0 2rem;">
+  <img src="/img/posts/room-mist-ingredients-ericeira.webp" alt="Clear water, a rosemary sprig and fresh lemon balm leaves on pale stone" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
+</figure>
 
 <figure style="margin: 1.8rem 0;">
   <img src="/img/posts/coastal-mist-in-use.webp" alt="The amber Everyday Fine Mist Bottle dampening a cloth with water by a coastal window" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
@@ -37,6 +47,10 @@ There's something lovely about a casa arejada: fresh air, clean linens and a hom
 - 1 tablespoon food-grade rose petals
 - 2 fresh sweet basil leaves
 
+<figure style="margin: 1.5rem 0 2rem;">
+  <img src="/img/posts/room-mist-ingredients-cascais.webp" alt="Clear water, pink rose petals and bright green basil leaves" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
+</figure>
+
 ## 4. Costa da Nazaré
 
 *Earthy, reminiscent of a seaside herb garden.*
@@ -45,6 +59,10 @@ There's something lovely about a casa arejada: fresh air, clean linens and a hom
 - 1 small sprig of thyme
 - 1 fresh common sage leaf
 
+<figure style="margin: 1.5rem 0 2rem;">
+  <img src="/img/posts/room-mist-ingredients-nazare.webp" alt="Clear water, a fresh thyme sprig and garden sage leaf" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
+</figure>
+
 ## 5. Doce Aveiro
 
 *Soft, floral and subtly lemon-like.*
@@ -52,6 +70,10 @@ There's something lovely about a casa arejada: fresh air, clean linens and a hom
 - 1 cup distilled water
 - 2 teaspoons food-grade rose petals
 - 3 fresh lemon balm leaves
+
+<figure style="margin: 1.5rem 0 2rem;">
+  <img src="/img/posts/room-mist-ingredients-aveiro.webp" alt="Clear water, pink rose petals and lemon balm leaves beside Portuguese tiles" width="1536" height="1024" loading="lazy" style="display:block;width:100%;height:auto;" />
+</figure>
 
 ## How to prepare your mist
 
