@@ -1,6 +1,6 @@
 ---
 title: "The Little Art of Dusting"
-description: "A simple ten-minute dusting routine, a room-by-room checklist and two good tools for a well-kept home."
+description: "A simple ten-minute dusting routine, a room-by-room checklist and useful tools for a well-kept home."
 date: 2026-12-24
 ---
 
@@ -12,11 +12,19 @@ In a Portuguese home, a little *cuidado* — care and attention — goes a long 
 
 Dust shelves, picture frames and lamps before wiping tables or cleaning floors. Let gravity do some of the work for you.
 
-## Keep two good tools.
+## A few good tools.
 
 An [Ostrich Feather Duster](https://sweptandkept.myshopify.com/products/ostrich-feather-duster) is lovely for reaching around delicate ornaments and awkward corners.
 
 For flat surfaces, use a slightly damp [microfiber cloth](https://sweptandkept.myshopify.com/products/microfiber-cleaning-cloths-for-bicycle-car-kitchen-towel-absorbent-soft-and-stain-removing-cloth-reusable-cleaning-towels) to collect dust rather than simply moving it around.
+
+For cabinet tops and high shelves, try the [Soft Extendable Duster](https://sweptandkept.myshopify.com/products/soft-extendable-duster) instead of stretching or climbing.
+
+A little water from an [Everyday Fine Mist Bottle](https://sweptandkept.myshopify.com/products/everyday-fine-mist-bottle) or [Black Refillable Spray Bottle](https://sweptandkept.myshopify.com/products/black-refillable-spray-bottle) is plenty to lightly dampen your cloth. Spray the cloth, not the furniture; use a dry cloth where moisture is unsuitable.
+
+For loose lint and crumbs on suitable bedding or upholstery, use a [Soft-Bristle Bed Brush](https://sweptandkept.myshopify.com/products/soft-bristle-bed-brush?variant=69292825935983). Vacuum afterwards to collect what falls.
+
+[Shop the Dusting Reset →](https://sweptandkept.myshopify.com/collections/dusting-reset) — choose what fits your home, not everything on the shelf.
 
 ## The little dusting checklist
 
@@ -28,6 +36,7 @@ Work from top to bottom, one room at a time.
 - [ ] Windowsills
 - [ ] Decorative objects
 - [ ] Tables and furniture
+- [ ] Loose lint on suitable upholstery and bedding
 - [ ] Baseboards
 - [ ] Sweep or vacuum the floor
 
