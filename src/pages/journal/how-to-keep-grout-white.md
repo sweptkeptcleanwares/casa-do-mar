@@ -8,7 +8,7 @@ White grout is considerably easier to maintain than it is to restore.
 
 In the spirit of a well-kept Portuguese home, the trick is to clean it regularly, before soap residue and dirt have had weeks to accumulate.
 
-**Once a week:** Use a soft nylon brush, warm water and a little dish soap to gently scrub the grout. Rinse and dry afterward.
+**Once a week:** Use a soft brush, such as our [Curved Grout Brush](https://sweptandkept.myshopify.com/products/curved-grout-brush), with warm water and a little dish soap to gently scrub the grout. Rinse and dry afterward.
 
 **Once a month:** For stubborn marks on compatible grout, try a small baking soda and water paste. Test an inconspicuous area first and rinse thoroughly.
 
