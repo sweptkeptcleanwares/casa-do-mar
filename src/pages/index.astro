@@ -19,6 +19,7 @@ const fmt = (d: Date) =>
   </section>
 
   <section class="entry-list">
+    {entries.length === 0 && <p class="entry-desc">New journal entries are coming soon.</p>}
     {entries.map((entry) => (
       <a class="entry" href={`/journal/${entry.id}/`}>
         <p class="entry-meta">{fmt(entry.data.date)}</p>
