@@ -4,47 +4,43 @@ description: "A simple ten-minute dusting routine, a room-by-room checklist and 
 date: 2026-12-24
 ---
 
-There is something particularly satisfying about a clean wooden table in the morning sunlight.
+There is a particularly rude sort of sunlight that arrives through a clean window at nine in the morning. It illuminates the room beautifully, then proceeds to tell you everything you have neglected to dust.
 
-In a Portuguese home, a little *cuidado* — care and attention — goes a long way. Keeping a house does not need to consume your entire afternoon.
+Still, there is something satisfying about running a cloth over a wooden table and seeing its grain again. In Portuguese, *cuidado* means care and attention. That is a lovely way to think about dusting: not an endless battle with the contents of the atmosphere, but a small kindness to the room you spend your life in.
 
-## Start high, finish low.
+## The trick is to start at the top
 
-Dust shelves, picture frames and lamps before wiping tables or cleaning floors. Let gravity do some of the work for you.
+Begin with cabinet tops, picture frames and shelves. Work down toward the mantel, tables and windowsills, leaving the floor for last. Otherwise, you will find yourself vacuuming twice, which is nobody's idea of a peaceful morning.
 
-## A few good tools.
+Move a few objects at a time rather than emptying the whole room. Wipe the surface beneath them before putting them back. Give lamp shades a gentle pass with an appropriate tool, and switch lamps off and let them cool first. Save the detailed cleaning of blinds and intricate ornaments for a day when you actually have the time.
 
-An [Ostrich Feather Duster](https://sweptandkept.myshopify.com/products/ostrich-feather-duster) is lovely for reaching around delicate ornaments and awkward corners.
+## What belongs in a little dusting kit?
 
-For flat surfaces, use a slightly damp [microfiber cloth](https://sweptandkept.myshopify.com/products/microfiber-cleaning-cloths-for-bicycle-car-kitchen-towel-absorbent-soft-and-stain-removing-cloth-reusable-cleaning-towels) to collect dust rather than simply moving it around.
+For flat surfaces, [a reusable microfiber cloth](https://sweptandkept.myshopify.com/products/microfiber-cleaning-cloths-for-bicycle-car-kitchen-towel-absorbent-soft-and-stain-removing-cloth-reusable-cleaning-towels) is a sensible place to begin. Fold it into quarters so you can turn to a clean section as you go. On surfaces that tolerate moisture, dampen it very lightly with water from an [Everyday Fine Mist Bottle](https://sweptandkept.myshopify.com/products/everyday-fine-mist-bottle) or the [Black Refillable Spray Bottle](https://sweptandkept.myshopify.com/products/black-refillable-spray-bottle). Mist the cloth, not the furniture, and use a dry cloth on electronics and moisture-sensitive finishes.
 
-For cabinet tops and high shelves, try the [Soft Extendable Duster](https://sweptandkept.myshopify.com/products/soft-extendable-duster) instead of stretching or climbing.
+The [Ostrich Feather Duster](https://sweptandkept.myshopify.com/products/ostrich-feather-duster) is particularly handy around delicate ornaments that take longer to move than to dust. For the top of a tall bookcase, the [Soft Extendable Duster](https://sweptandkept.myshopify.com/products/soft-extendable-duster) saves you from undertaking an impromptu acrobatics routine. Use gentle strokes; collect the dust that settles below.
 
-A little water from an [Everyday Fine Mist Bottle](https://sweptandkept.myshopify.com/products/everyday-fine-mist-bottle) or [Black Refillable Spray Bottle](https://sweptandkept.myshopify.com/products/black-refillable-spray-bottle) is plenty to lightly dampen your cloth. Spray the cloth, not the furniture; use a dry cloth where moisture is unsuitable.
+If your sofa or bedding has accumulated loose lint and crumbs, [a soft-bristle bed brush](https://sweptandkept.myshopify.com/products/soft-bristle-bed-brush?variant=69292825935983) can help on compatible fabrics. Check the care label, test a hidden area and vacuum afterwards.
 
-For loose lint and crumbs on suitable bedding or upholstery, use a [Soft-Bristle Bed Brush](https://sweptandkept.myshopify.com/products/soft-bristle-bed-brush?variant=69292825935983). Vacuum afterwards to collect what falls.
+You don't need every tool. Choose the ones that solve the actual annoyances in your home. [Browse the Dusting Reset collection](https://sweptandkept.myshopify.com/collections/dusting-reset) if you are putting together a kit.
 
-[Shop the Dusting Reset →](https://sweptandkept.myshopify.com/collections/dusting-reset) — choose what fits your home, not everything on the shelf.
+## The ten-minute dusting checklist
 
-## The little dusting checklist
+Pick one room, set a timer and work from high to low.
 
-Work from top to bottom, one room at a time.
+- [ ] Cabinet tops and high shelves.
+- [ ] Picture frames, mirrors and cooled lamps.
+- [ ] Ornaments and surfaces underneath them.
+- [ ] Windowsills and bedside tables.
+- [ ] Tables, furniture and suitable upholstery.
+- [ ] Baseboards and the floor beneath furniture edges.
+- [ ] Vacuum or sweep, then set your tools aside.
 
-- [ ] High shelves and cabinet tops
-- [ ] Picture frames and mirrors
-- [ ] Lamps and lampshades
-- [ ] Windowsills
-- [ ] Decorative objects
-- [ ] Tables and furniture
-- [ ] Loose lint on suitable upholstery and bedding
-- [ ] Baseboards
-- [ ] Sweep or vacuum the floor
+## Know when to stop
 
-## Give it ten minutes.
+If you have done the visible surfaces, call it a day. Next time, choose another room or a neglected corner. A freshly dusted bedside table, a favorite book and a lamp that no longer wears a grey cardigan are perfectly good reasons to feel pleased.
 
-Choose one room each morning. Dust the visible surfaces, straighten what belongs there and move on with your day.
-
-A well-kept home is rarely the result of one extraordinary cleaning day. More often, it is the result of small things done regularly.
+Your home is there to shelter you, not to administer a daily inspection. A little care, given regularly, is enough.
 
 *Pouco a pouco.* Little by little.
 
