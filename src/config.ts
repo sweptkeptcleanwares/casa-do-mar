@@ -1,8 +1,8 @@
 export const SITE = {
   title: 'Swept & Kept',
-  tagline: 'cleanwares for a portuguese-standard home',
+  tagline: 'homekeeping, with cleaning at its heart',
   description:
-    'Swept & Kept is a Portuguese-style cleaning journal and shop — honest tools, spotless tile, lemon-fresh rooms, and the products actually worth buying.',
+    'Swept & Kept is a Portuguese-inspired homekeeping journal and shop: practical cleaning, laundry, organization, thoughtful homewares and everyday rituals for a home that feels like your sanctuary.',
 };
 
 export const NAV = [
