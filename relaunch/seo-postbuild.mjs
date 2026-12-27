@@ -1,0 +1,60 @@
+// Staged only. Run after the current production build and journal rename.
+import fs from 'node:fs';
+import path from 'node:path';
+const root=path.resolve(process.argv[2] || 'dist'), site='https://sweptkept.com', shop='https://sweptandkept.myshopify.com', brand='Swept & Kept';
+const hero='/relaunch/assets/hero.webp';
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const decode=s=>String(s??'').replace(/&#(\d+);/g,(_,n)=>String.fromCodePoint(+n)).replace(/&#x([\da-f]+);/gi,(_,n)=>String.fromCodePoint(parseInt(n,16))).replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&apos;|&#39;/g,"'").replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&middot;/g,'·').replace(/&ndash;/g,'–').replace(/&mdash;/g,'—');
+const clean=s=>decode(String(s??'').replace(/<[^>]+>/g,' ')).replace(/\s+/g,' ').trim();
+const attrs=s=>Object.fromEntries([...s.matchAll(/([\w:-]+)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/g)].map(m=>[m[1].toLowerCase(),decode(m[2]??m[3]??m[4])]));
+const meta=(h,key)=>[...h.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).find(a=>(a.name||a.property||'').toLowerCase()===key)?.content;
+const abs=s=>{try{return new URL(s,site).href}catch{return site+hero}};
+const load=p=>fs.readFileSync(path.join(root,p),'utf8'), save=(p,s)=>{const dest=path.join(root,p);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,s)};
+const org={'@type':'Organization','@id':site+'/#organization',name:brand,url:site,description:'Portuguese-inspired homewares, cleanwares and homekeeping journal.'};
+function head(h,{title,description,url,image=hero,type='website',graph=[]}){
+ const keys=new Set(['description','og:title','og:description','og:type','og:url','og:image','og:site_name','twitter:card','twitter:title','twitter:description','twitter:image']);
+ h=h.replace(/<title\b[^>]*>[\s\S]*?<\/title>/gi,'').replace(/<meta\b[^>]*>/gi,m=>{const a=attrs(m);return keys.has((a.name||a.property||'').toLowerCase())?'':m}).replace(/<link\b[^>]*>/gi,m=>attrs(m).rel?.toLowerCase()==='canonical'?'':m).replace(/<script\b[^>]*id=["']sk-seo-schema["'][^>]*>[\s\S]*?<\/script>/gi,'');
+ const m=(key,val,prop=false)=>'<meta '+(prop?'property':'name')+'="'+key+'" content="'+esc(val)+'">';
+ const additions=['<title>'+esc(title)+'</title>',m('description',description),'<link rel="canonical" href="'+esc(url)+'">',...Object.entries({'og:title':title,'og:description':description,'og:type':type,'og:url':url,'og:image':abs(image),'og:site_name':brand}).map(([k,v])=>m(k,v,true)),...Object.entries({'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':abs(image)}).map(([k,v])=>m(k,v)), '<script type="application/ld+json" id="sk-seo-schema">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replaceAll('<','\\u003c')+'</script>'].join('\n');
+ if(!/<\/head>/i.test(h))throw Error('Missing head: '+url);return h.replace(/<\/head>/i,additions+'\n</head>');
+}
+const nav=h=>h.replace(/href="(?:\/#|#)journal"(?=[^>]*>\s*Letters from the Veranda)/g,'href="/journal/"').replace(/href="(?:\/#|#)journal"(?=[^>]*>\s*Back to (?:the )?Letters)/gi,'href="/journal/"');
+const homeTitle='Homewares, Cleaning Supplies & Homekeeping | Swept & Kept';
+const homeDesc='Shop Portuguese-inspired homewares, thoughtful cleaning supplies and everyday essentials. Discover practical homekeeping at Letters from the Veranda.';
+const shopTitle='Shop Homewares & Cleaning Supplies | Swept & Kept';
+const shopDesc='Shop homewares, cleaning supplies, laundry care, kitchen linens and reusable storage. Thoughtfully selected essentials for a home well kept.';
+let home=nav(load('index.html')).replace('Beautifully considered essentials for everyday living, proper cleaning and a home well kept.','Portuguese-inspired homewares, thoughtful cleaning supplies and everyday essentials for a home well kept.');
+if(!home.includes('Browse all letters'))home=home.replace(/(<section\b[^>]*id="journal"[^>]*>[\s\S]*?)(<\/section>)/, '$1<div style="text-align:center;margin-top:24px"><a class="button button-outline" href="/journal/">Browse all letters</a></div>$2');
+home=head(home,{title:homeTitle,description:homeDesc,url:site+'/',graph:[org,{'@type':'WebSite','@id':site+'/#website',name:brand,url:site,publisher:{'@id':org['@id']}}]});save('index.html',home);
+const cats=[['Cleaning','cleaning'],['Laundry','laundry'],['Kitchen & Dining','kitchen'],['Dishwashing','dishwashing'],['Bath & Body','bath'],['Storage & Organization','storage'],['Linens & Textiles','textiles']];
+let sh=nav(load('shop/index.html')).replace('Useful, thoughtful pieces for a home well kept.','Thoughtfully selected homewares, cleaning supplies, laundry care and kitchen essentials for a home well kept.');
+if(!sh.includes('aria-label="Shopping categories"')) sh=sh.replace(/(<section class="shop-intro page-width">[\s\S]*?)(<\/section>)/,'$1<nav aria-label="Shopping categories" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;margin:20px auto;font-size:.85rem">'+cats.map(([n,k])=>'<a style="text-decoration:underline;text-underline-offset:4px" href="'+shop+'/collections/'+k+'">'+esc(n)+'</a>').join('')+'</nav>$2');
+sh=head(sh,{title:shopTitle,description:shopDesc,url:site+'/shop/',graph:[org,{'@type':'CollectionPage',name:'The shop',url:site+'/shop/',description:shopDesc,mainEntity:{'@type':'ItemList',itemListElement:cats.map(([name,k],i)=>({'@type':'ListItem',position:i+1,name,url:shop+'/collections/'+k}))}}]});save('shop/index.html',sh);
+const journalDir=path.join(root,'journal');
+const articles=[];
+for(const ent of fs.readdirSync(journalDir,{withFileTypes:true})){
+ if(!ent.isDirectory())continue;const p='journal/'+ent.name+'/index.html';if(!fs.existsSync(path.join(root,p)))continue;
+ let html=load(p);if(/<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*noindex/i.test(html))continue;
+ const title=clean(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]);if(!title)throw Error('No article H1: '+p);
+ const desc=meta(html,'description')||clean(html.match(/<p\b[^>]*class=["'][^"']*article-desc[^"']*["'][^>]*>([\s\S]*?)<\/p>/i)?.[1])||'Read '+title+' in Letters from the Veranda.';
+ const figure=html.match(/<(?:figure|div)\b[^>]*class=["'][^"']*(?:article-hero|letter-hero)[^"']*["'][^>]*>[\s\S]*?<img\b[^>]*>/i)?.[0]||'';
+ const im=attrs(figure.match(/<img\b[^>]*>/i)?.[0]||'');const image=im.src||meta(html,'og:image')||hero;
+ const url=site+'/journal/'+ent.name+'/';const date=attrs(html.match(/<time\b[^>]*>/i)?.[0]||'').datetime;
+ const origTitle=clean(html.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1])||title+' | '+brand;
+ const post={'@type':'BlogPosting',headline:title,description:desc,url,mainEntityOfPage:url,image:abs(image),publisher:{'@id':org['@id']}};
+ if(date&&/^\d{4}-\d{2}-\d{2}/.test(date))post.datePublished=date;
+ if(/\bBy Nikki\b/i.test(clean(html.match(/<p\b[^>]*class=["'][^"']*letter-meta[^"']*["'][^>]*>[\s\S]*?<\/p>/i)?.[0])))post.author={'@type':'Person',name:'Nikki'};
+ articles.push({title,desc,image,alt:im.alt||title,url,date:date||''});html=nav(html);save(p,head(html,{title:origTitle,description:desc,url,image,type:'article',graph:[org,post]}));
+}
+articles.sort((a,b)=>b.date.localeCompare(a.date)||a.title.localeCompare(b.title));
+const archiveDesc='Letters from the Veranda: practical cleaning routines, Portuguese-inspired homekeeping and everyday rituals for a home well kept.';
+const header=(home.match(/<header\b[\s\S]*?<\/header>/i)||[''])[0].replace(/href="#(?:top|about|collections)"/g,m=>m.replace('#','/#'));
+const footer=(home.match(/<footer\b[\s\S]*?<\/footer>/i)||[''])[0].replace(/href="#(?:top|about|collections)"/g,m=>m.replace('#','/#'));
+const archive='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#F5F1E8"><link rel="stylesheet" href="/relaunch/style.css"><style>.archive-intro{text-align:center;padding:65px 0 38px}.archive-intro h1{font-size:clamp(3rem,6vw,5rem);margin:12px 0}.archive-intro p{max-width:640px;margin:0 auto}.archive-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px 22px;padding-bottom:65px}.archive-card img{aspect-ratio:4/3;width:100%;object-fit:cover}.archive-card h2{font-size:2rem;margin:14px 0 8px}.archive-card p{font-size:.9rem}.archive-card a:last-child{text-decoration:underline;text-underline-offset:4px}@media(max-width:780px){.archive-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.archive-grid{grid-template-columns:1fr}.archive-intro{padding-top:38px}}</style></head><body>'+header+'<main class="page-width"><section class="archive-intro"><p class="kicker">The homekeeping journal</p><h1>Letters from the <i>Veranda.</i></h1><p>Practical rituals, proper cleaning and a little beauty in the ordinary.</p></section><div class="archive-grid">'+articles.map(a=>'<article class="archive-card"><a href="'+esc(a.url)+'"><img src="'+esc(a.image)+'" alt="'+esc(a.alt)+'" loading="lazy"><h2>'+esc(a.title)+'</h2></a><p>'+esc(a.desc)+'</p><a href="'+esc(a.url)+'">Read the letter</a></article>').join('')+'</div></main>'+footer+'</body></html>';
+save('journal/index.html',head(archive,{title:'Letters from the Veranda | Homekeeping Journal | Swept & Kept',description:archiveDesc,url:site+'/journal/',graph:[org,{'@type':'CollectionPage',name:'Letters from the Veranda',description:archiveDesc,url:site+'/journal/',mainEntity:{'@type':'ItemList',itemListElement:articles.map((a,i)=>({'@type':'ListItem',position:i+1,url:a.url,name:a.title}))}}]}));
+const old=fs.existsSync(path.join(root,'sitemap.xml'))?load('sitemap.xml'):'';
+const oldPaths=[...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(decode(m[1]))).filter(u=>u.origin===site).map(u=>u.pathname);
+const routes=[...new Set(['/','/shop/','/journal/',...oldPaths,...articles.map(a=>new URL(a.url).pathname)])];
+const paths=routes.filter(p=>{const f=path.join(root,p.replace(/^\//,'')+'index.html');if(!fs.existsSync(f)){if(!process.argv.includes('--fixture'))throw Error('Existing sitemap route absent from build; stop deployment: '+p);console.warn('Fixture omits route:',p);return false}const html=fs.readFileSync(f,'utf8');return ![...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).some(a=>a.name?.toLowerCase()==='robots'&&/noindex/i.test(a.content||''))});
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+esc(site+p)+'</loc></url>').join('\n')+'\n</urlset>\n');
+console.log('SEO postbuild: '+articles.length+' journal articles, '+paths.length+' sitemap URLs');

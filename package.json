@@ -5,7 +5,7 @@
   "description": "Swept & Kept — Portuguese-inspired homewares, cleanwares and homekeeping journal",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && cp relaunch/homepage.html dist/index.html && mkdir -p dist/shop && cp relaunch/shop.html dist/shop/index.html && node relaunch/rename-journal.mjs",
+    "build": "astro build && cp relaunch/homepage.html dist/index.html && mkdir -p dist/shop && cp relaunch/shop.html dist/shop/index.html && node relaunch/rename-journal.mjs && node relaunch/seo-postbuild.mjs",
     "preview": "astro preview"
   },
   "dependencies": {
