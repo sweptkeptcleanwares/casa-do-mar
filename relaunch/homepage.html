@@ -14,7 +14,50 @@
 @media(max-width:600px){.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:23px 13px}.catalog-card h3{font-size:1.36rem}.catalog-tabs{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:thin}.catalog-tabs button{flex:0 0 auto;padding:12px 13px}.catalog-top{gap:12px;font-size:.75rem}.editorial-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.editorial-grid h3{font-size:1.5rem}.shop-intro{padding-top:38px}.editorial-collections{padding-block:45px}}
 </style>
 <style>.letter{padding:46px 0 70px}.letter-head{max-width:880px;margin:0 auto 36px;text-align:center}.letter-head h1{font-size:clamp(3.25rem,6.5vw,6.15rem);line-height:.99;margin:18px 0}.letter-head .subtitle{font-family:var(--serif);font-style:italic;font-size:clamp(1.4rem,2.7vw,2rem);color:var(--atlantic)}.letter-meta{font-size:.76rem;color:var(--azulejo);letter-spacing:.09em;text-transform:uppercase;margin-top:15px}.letter-hero{max-width:1120px;margin:0 auto 42px}.letter-hero img,.letter-photo img{width:100%;height:auto;display:block;object-fit:contain}.letter-body{max-width:730px;margin:auto;font-family:var(--sans);font-size:1.025rem;line-height:1.9}.letter-body p{margin:0 0 1.25em}.letter-body h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;margin:1.25em 0 .5em}.letter-body a{color:var(--atlantic);text-decoration:underline;text-underline-offset:3px}.letter-body blockquote{border-left:1px solid var(--azulejo);margin:26px 0;padding-left:20px;font-family:var(--serif);font-size:1.55rem;line-height:1.4;font-style:italic;color:var(--atlantic)}.letter-photo{margin:30px 0 34px}.letter-photo figcaption,.letter-credit{font-size:.8rem;color:#646963;line-height:1.45;margin-top:9px}.letter-checklist{border:1px solid var(--linen);background:#ede8dd;padding:24px 25px;margin:34px 0}.letter-checklist h2{margin:0 0 16px}.letter-checklist ul{list-style:none;margin:0;padding:0}.letter-checklist li{display:flex;gap:12px;align-items:flex-start;margin:10px 0}.letter-checklist li::before{content:'□';color:var(--atlantic);font-size:1.2rem}.signature{font-family:var(--serif);font-style:italic;color:var(--atlantic);font-size:1.8rem;line-height:1.3}.letter-back{display:inline-block;margin-top:25px;font-family:var(--sans);font-size:.8rem;letter-spacing:.06em;text-transform:uppercase}.letter-body .letter-credit{margin-top:22px}.letter-card.featured-letter{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px;align-items:center}.featured-letter img{aspect-ratio:16/9;object-fit:cover;width:100%;height:auto}.featured-letter .read-letter{display:inline-block;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem;color:var(--atlantic);border-bottom:1px solid var(--atlantic);margin-top:20px}.featured-letter .letter-summary{margin-top:14px;line-height:1.6}.featured-letter h3{line-height:1.03}.featured-letter a:hover h3{text-decoration:underline;text-underline-offset:5px}@media(max-width:760px){.letter{padding-top:28px}.letter-head{margin-bottom:25px}.letter-hero{margin-bottom:27px}.letter-body{font-size:1rem;line-height:1.75}.letter-card.featured-letter{grid-template-columns:1fr;gap:15px}.letter-checklist{padding:18px}.letter-head h1{font-size:clamp(2.85rem,10vw,4.25rem)}}</style>
-</head>
+<style id="sk-collections-menu">/* Signature collections navigation and gallery */
+nav{gap:clamp(12px,2.1vw,34px);flex-wrap:wrap}
+.collections-nav{position:relative;color:var(--atlantic)}
+.collections-nav summary{list-style:none;cursor:pointer;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;display:flex;align-items:center;gap:7px;padding-block:8px}
+.collections-nav summary::-webkit-details-marker{display:none}
+.collections-nav summary::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin-top:-3px}
+.collections-nav[open] summary::after{transform:rotate(225deg);margin-top:3px}
+.collections-nav summary:focus-visible{outline:2px solid var(--azulejo);outline-offset:4px}
+.collections-dropdown{position:absolute;top:100%;left:0;z-index:30;min-width:235px;background:var(--cotton);border:1px solid var(--linen);box-shadow:0 8px 24px #233c501a;padding:9px 16px}
+.collections-dropdown a{display:block;white-space:normal;text-transform:none;letter-spacing:.01em;font-size:.88rem;padding:10px 0;border-bottom:1px solid var(--linen)}
+.collections-dropdown a:last-child{border-bottom:0}
+.collections-dropdown a:after{display:none}
+.collections-dropdown a:hover{text-decoration:underline;text-underline-offset:3px}
+.editorial-collections{scroll-margin-top:24px}
+.editorial-grid{gap:24px 16px}
+.editorial-grid a{display:block;min-width:0}
+.editorial-grid img{aspect-ratio:4/3;width:100%;height:auto;object-fit:cover;background:var(--linen)}
+.editorial-grid h3{font-size:clamp(1.45rem,2vw,1.95rem);line-height:1.08;margin:12px 0 0;letter-spacing:-.02em}
+.editorial-grid a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.editorial-grid a:focus-visible{outline-offset:5px}
+.shop-collection-link{display:inline-block;margin-top:12px;color:var(--atlantic);text-decoration:underline;text-underline-offset:4px;font-size:.88rem}
+@media(max-width:760px){nav{gap:8px 17px}.collections-nav summary{font-size:.72rem;letter-spacing:.035em;padding-block:5px}.collections-dropdown{left:50%;transform:translateX(-50%);max-width:calc(100vw - 36px)}.editorial-grid{gap:24px 14px}}
+@media(max-width:600px){.editorial-grid h3{font-size:1.55rem}.editorial-grid a:last-child{grid-column:1/-1;justify-self:center;width:calc((100% - 14px)/2)}}
+
+
+/* Editorial collection navigation: reuse existing signature covers and brand typography. */
+.header-inner{position:relative}
+.collections-nav{position:static}
+.collections-nav summary{position:relative;min-height:38px;padding:7px 12px;border:1px solid transparent;transition:background .18s,border-color .18s,color .18s}
+.collections-nav summary:hover,.collections-nav[open] summary{background:#ede8dd;border-color:var(--linen);color:var(--atlantic)}
+.collections-dropdown{left:auto;right:0;top:calc(100% - 1px);transform:none;width:min(980px,100%);min-width:0;max-width:none;z-index:80;padding:24px 24px 26px;background:var(--cotton);border:1px solid var(--linen);border-top:2px solid var(--azulejo);box-shadow:0 15px 38px #233c5024}
+.collections-menu-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 0 17px;border-bottom:1px solid var(--linen);margin-bottom:19px}
+.collections-menu-heading>span{font:400 clamp(1.55rem,2.3vw,2.1rem)/1.1 var(--serif);color:var(--atlantic);letter-spacing:-.025em}
+.collections-dropdown a.collections-all{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;padding:6px 0;border:0;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--atlantic);text-decoration:underline;text-underline-offset:4px}
+.collections-menu-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:17px}
+.collections-dropdown a.collections-menu-card{min-width:0;display:flex;flex-direction:column;gap:9px;border:0;padding:0;text-align:left;text-decoration:none;color:var(--atlantic)}
+.collections-menu-card img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--linen);transition:opacity .2s ease}
+.collections-menu-card>span{font:400 clamp(1.15rem,1.65vw,1.6rem)/1.1 var(--serif);letter-spacing:-.01em}
+.collections-menu-card:hover img{opacity:.87}.collections-menu-card:hover>span,.collections-menu-card:focus-visible>span{text-decoration:underline;text-underline-offset:4px}
+.collections-dropdown a:focus-visible{outline-offset:4px}
+@media(max-width:760px){.collections-nav summary{min-height:32px;padding:5px 8px}.collections-dropdown{width:100%;left:0;right:0;transform:none;max-width:none;padding:16px 16px 18px;max-height:min(62vh,530px);overflow:auto;overscroll-behavior:contain}.collections-menu-heading{gap:10px;padding-bottom:12px;margin-bottom:12px}.collections-menu-heading>span{font-size:1.55rem}.collections-dropdown a.collections-all{font-size:.65rem;letter-spacing:.04em}.collections-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.collections-dropdown a.collections-menu-card{display:grid;grid-template-columns:72px minmax(0,1fr);align-items:center;gap:10px}.collections-menu-card img{aspect-ratio:1;object-fit:cover}.collections-menu-card>span{font-size:1.25rem}}
+@media(max-width:480px){.collections-menu-grid{grid-template-columns:1fr;gap:11px}.collections-dropdown a.collections-menu-card{grid-template-columns:70px minmax(0,1fr);padding:0 0 10px;border-bottom:1px solid var(--linen)}.collections-dropdown a.collections-menu-card:last-child{border:0;padding-bottom:0}.collections-menu-heading>span{font-size:1.4rem}.collections-menu-card>span{font-size:1.4rem}}
+@media(prefers-reduced-motion:reduce){.collections-nav summary,.collections-menu-card img{transition:none}}
+</style></head>
 <body>
 <div class="preview-note"><a href="https://sweptandkept.myshopify.com/collections/all">Explore the shop <span aria-hidden="true">→</span></a></div>
 <header id="top">
