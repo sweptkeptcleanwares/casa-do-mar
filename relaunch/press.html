@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#F5F1E8">
+<link rel="stylesheet" href="/relaunch/style.css">
+<!-- SK_COLLECTION_STYLES -->
+<style>
+.press-page{padding:46px 0 82px}
+.press-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.press-copy h1{margin:14px 0 22px;line-height:1.08}
+.press-copy p:not(.kicker){margin:0 0 16px;max-width:540px;line-height:1.8}
+.press-copy .short-rule{margin:24px 0}
+.press-copy .button{margin-top:10px}
+.press-visual{margin:0;min-width:0}
+.press-visual img{width:100%;height:auto;aspect-ratio:4/4.4;object-fit:cover;object-position:center}
+.press-section{border-top:1px solid var(--linen);margin-top:54px;padding-top:36px}
+.press-section h2{font-size:var(--type-section,3rem);margin-bottom:17px}
+.press-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);margin-top:28px}
+.press-grid article{border-top:1px solid var(--linen);padding-top:20px}
+.press-grid h3{font-size:var(--type-card,2.3rem);margin-bottom:13px}
+.press-grid p,.press-section>p{max-width:720px;line-height:1.8}
+.press-contact{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;background:#ede8dd;padding:clamp(25px,4vw,48px)}
+.press-contact p{margin-bottom:10px}.press-contact .contact-link{color:var(--atlantic);text-decoration:underline;text-underline-offset:5px;overflow-wrap:anywhere}
+.press-social{display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;color:var(--atlantic);font-size:.9rem}
+.press-social a{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:760px){.press-page{padding:31px 0 54px}.press-hero,.press-contact{grid-template-columns:1fr;gap:25px}.press-visual img{aspect-ratio:4/3}.press-grid{grid-template-columns:1fr;gap:24px}.press-section{margin-top:36px;padding-top:26px}}
+</style>
+</head><body>
+<!-- SK_HEADER -->
+<main class="press-page page-width">
+<section class="press-hero" aria-labelledby="press-title">
+<div class="press-copy">
+<p class="kicker">Press &amp; partnerships</p>
+<h1 id="press-title">Partners in <i>everyday care.</i></h1>
+<p>Swept &amp; Kept is a Rhode Island-based homewares and cleanwares boutique and homekeeping journal, inspired by Portuguese traditions and the coastal beauty of the Azores.</p>
+<p>We believe a well-kept home is made through small, everyday acts of care: clean as you go, care for what you own and make room for the people you love.</p>
+<div class="short-rule"></div>
+<p>We welcome thoughtful editorial inquiries and collaborations that make everyday homekeeping a little simpler, more useful and more beautiful.</p>
+<a class="button" href="mailto:hello@sweptkept.com?subject=Press%20%26%20partnerships%20inquiry">Get in touch</a>
+</div>
+<figure class="press-visual"><img src="/relaunch/assets/heritage.webp" alt="Portuguese-inspired courtyard with limewashed walls, blue hydrangeas and coastal light" fetchpriority="high"></figure>
+</section>
+<section class="press-section" aria-labelledby="work-title">
+<h2 id="work-title">Ways to <i>work together.</i></h2>
+<div class="press-grid">
+<article><h3>Press &amp; editorial</h3><p>Interviews, homekeeping stories, Portuguese cultural traditions, practical cleaning routines, and considered home and lifestyle features.</p></article>
+<article><h3>Product education</h3><p>Thoughtful product introductions, practical how-to content and honest conversations about the everyday essentials we choose for our homes.</p></article>
+<article><h3>Brand partnerships</h3><p>We welcome conversations with home and cleaning brands that value function, thoughtful design, transparent product information and responsible sourcing.</p></article>
+</div>
+</section>
+<section class="press-section press-contact" aria-labelledby="contact-title">
+<div><p class="kicker">Media inquiries</p><h2 id="contact-title">Let's talk <i>homekeeping.</i></h2><p>For editorial inquiries, media materials and potential collaborations:</p><a class="contact-link" href="mailto:hello@sweptkept.com">hello@sweptkept.com</a></div>
+<div><p>Explore our signature collections and the journal, <i>Letters from the Veranda.</i></p><div class="press-social"><a href="/journal/">Read the journal</a><a href="/shop/">Explore the shop</a><a href="https://www.instagram.com/sweptkept/">Instagram</a><a href="https://www.pinterest.com/sweptkept/">Pinterest</a></div></div>
+</section>
+</main>
+<!-- SK_FOOTER -->
+<script>document.querySelectorAll('.collections-nav').forEach(menu=>{menu.addEventListener('keydown',event=>{if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus()}});menu.addEventListener('click',event=>{if(event.target.closest('a'))menu.open=false});document.addEventListener('click',event=>{if(!menu.contains(event.target))menu.open=false});});</script>
+</body></html>
