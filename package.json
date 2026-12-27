@@ -2,10 +2,10 @@
   "name": "casa-do-mar",
   "type": "module",
   "version": "1.0.0",
-  "description": "A slow Mediterranean journal — Astro blog deployed on Cloudflare Pages",
+  "description": "Swept & Kept — Portuguese-inspired homewares, cleanwares and homekeeping journal",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && cp relaunch/homepage.html dist/index.html",
     "preview": "astro preview"
   },
   "dependencies": {
