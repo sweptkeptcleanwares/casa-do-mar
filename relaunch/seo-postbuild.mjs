@@ -67,3 +67,18 @@ const routes=[...new Set(['/','/shop/','/journal/',...oldPaths,...articles.map(a
 const paths=routes.filter(p=>{const f=path.join(root,p.replace(/^\//,'')+'index.html');if(!fs.existsSync(f)){if(!process.argv.includes('--fixture'))throw Error('Existing sitemap route absent from build; stop deployment: '+p);console.warn('Fixture omits route:',p);return false}const html=fs.readFileSync(f,'utf8');return ![...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).some(a=>a.name?.toLowerCase()==='robots'&&/noindex/i.test(a.content||''))});
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+esc(site+p)+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('SEO postbuild: '+articles.length+' journal articles, '+paths.length+' sitemap URLs');
+
+// Apply the same last-loaded typography system to all static and Astro routes,
+// after page-specific layout CSS and after article archive generation.
+function applyTypography(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const loc=path.join(dir,entry.name);
+  if(entry.isDirectory()){applyTypography(loc);continue;}
+  if(!entry.name.endsWith('.html'))continue;
+  const before=fs.readFileSync(loc,'utf8');
+  if(!/<\/head>/i.test(before))continue;
+  const after=before.replace(/<link\b[^>]*href=["']\/relaunch\/typography\.css["'][^>]*>/gi,'').replace(/<\/head>/i,'<link rel="stylesheet" href="/relaunch/typography.css">\n</head>');
+  if(after!==before)fs.writeFileSync(loc,after);
+ }
+}
+applyTypography(root);
