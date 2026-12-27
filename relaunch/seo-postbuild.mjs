@@ -53,7 +53,7 @@ const footer=(home.match(/<footer\b[\s\S]*?<\/footer>/i)||[''])[0].replace(/href
 const collectionsStyle=home.match(/<style id="sk-collections-menu">[\s\S]*?<\/style>/)?.[0]||'';
 // The founder page uses the same current header, footer and shared brand assets.
 const aboutTitle='About Nikki | Swept & Kept';
-const aboutDesc='Meet Nikki, founder of Swept & Kept and writer of Letters from the Veranda, inspired by her Portuguese roots in São Miguel, Açores.';
+const aboutDesc='Meet Nikki, founder of Swept & Kept and writer of Letters from the Veranda, inspired by her roots in the Acorean islands of Portugal.';
 const aboutTemplate=fs.readFileSync(new URL('./about.html',import.meta.url),'utf8');
 const aboutHtml=aboutTemplate.replace('<!-- SK_HEADER -->',header).replace('<!-- SK_FOOTER -->',footer).replace('<!-- SK_COLLECTION_STYLES -->',collectionsStyle);
 save('about/index.html',head(aboutHtml,{title:aboutTitle,description:aboutDesc,url:site+'/about/',image:'/relaunch/assets/heritage.webp',graph:[org,{'@type':'AboutPage',name:aboutTitle,url:site+'/about/',description:aboutDesc,about:{'@type':'Person',name:'Nikki',affiliation:{'@id':org['@id']}}}]}));
