@@ -54,12 +54,15 @@ const archive='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta 
 save('journal/index.html',head(archive,{title:'Letters from the Veranda | Homekeeping Journal | Swept & Kept',description:archiveDesc,url:site+'/journal/',graph:[org,{'@type':'CollectionPage',name:'Letters from the Veranda',description:archiveDesc,url:site+'/journal/',mainEntity:{'@type':'ItemList',itemListElement:articles.map((a,i)=>({'@type':'ListItem',position:i+1,url:a.url,name:a.title}))}}]}));
 const old=fs.existsSync(path.join(root,'sitemap.xml'))?load('sitemap.xml'):'';
 const oldPaths=[...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(decode(m[1]))).filter(u=>u.origin===site).map(u=>u.pathname);
-// Omit only the eight intentionally retired journal routes, and only if their approved redirects remain intact.
+// The existing Pages build overlay replaces public/_redirects with legacy rules.
+ // Preserve all non-journal rules; make the approved archive reachable and restore
+ // the eight explicitly approved, unchanged retired-article redirects from Git.
 const retired=new Set(['/journal/a-clean-home-paws-and-all/','/journal/a-portuguese-house-smells-like/','/journal/five-portuguese-coast-room-mists/','/journal/how-to-keep-grout-white/','/journal/the-lemon-season/','/journal/the-little-art-of-dusting/','/journal/the-sunday-reset/','/journal/white-walls-blue-tiles/']);
-const redirectRows=fs.existsSync(path.join(root,'_redirects'))?load('_redirects').split(/\r?\n/).map(l=>l.trim().split(/\s+/)):[];
-const intentionallyRedirected=new Set(redirectRows.filter(r=>r.length===3&&r[1]==='/'&&r[2]==='302'&&retired.has(r[0])).map(r=>r[0]));
-for(const p of retired){if(!intentionallyRedirected.has(p)&&!process.argv.includes('--fixture'))throw Error('Approved editorial redirect missing or changed: '+p)}
-const routes=[...new Set(['/','/shop/','/journal/',...oldPaths,...articles.map(a=>new URL(a.url).pathname)])].filter(p=>!intentionallyRedirected.has(p));
+const existingRedirects=fs.existsSync(path.join(root,'_redirects'))?load('_redirects').split(/\r?\n/):[];
+const keepRedirects=existingRedirects.filter(l=>{const from=l.trim().split(/\s+/)[0];return from&&from!=='/journal/'&&from!=='/journal'&&!retired.has(from)});
+for(const p of retired){if(fs.existsSync(path.join(root,p.slice(1)+'index.html')))throw Error('Retired article unexpectedly present in build: '+p)}
+save('_redirects',[...keepRedirects,'/journal /journal/ 301',...Array.from(retired,p=>p+' / 302')].join('\n')+'\n');
+const routes=[...new Set(['/','/shop/','/journal/',...oldPaths,...articles.map(a=>new URL(a.url).pathname)])].filter(p=>!retired.has(p));
 const paths=routes.filter(p=>{const f=path.join(root,p.replace(/^\//,'')+'index.html');if(!fs.existsSync(f)){if(!process.argv.includes('--fixture'))throw Error('Existing sitemap route absent from build; stop deployment: '+p);console.warn('Fixture omits route:',p);return false}const html=fs.readFileSync(f,'utf8');return ![...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).some(a=>a.name?.toLowerCase()==='robots'&&/noindex/i.test(a.content||''))});
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+esc(site+p)+'</loc></url>').join('\n')+'\n</urlset>\n');
 console.log('SEO postbuild: '+articles.length+' journal articles, '+paths.length+' sitemap URLs');
