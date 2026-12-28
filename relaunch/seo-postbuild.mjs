@@ -89,7 +89,7 @@ function applyTypography(dir){
   if(!entry.name.endsWith('.html'))continue;
   const before=fs.readFileSync(loc,'utf8');
   if(!/<\/head>/i.test(before))continue;
-  const after=before.replace(/desk@sweptkept\.com/gi,'hello@sweptkept.com').replace(/<link\b[^>]*href=["']\/relaunch\/typography\.css["'][^>]*>/gi,'').replace(/<\/head>/i,'<link rel="stylesheet" href="/relaunch/typography.css">\n</head>');
+  const after=before.replace(/desk@sweptkept\.com/gi,'hello@sweptkept.com').replace(/<link\b[^>]*href=["']\/relaunch\/typography\.css(?:\?[^"']*)?["'][^>]*>/gi,'').replace(/<\/head>/i,'<link rel="stylesheet" href="/relaunch/typography.css?v=free-20261227">\n</head>');
   if(after!==before)fs.writeFileSync(loc,after);
  }
 }
