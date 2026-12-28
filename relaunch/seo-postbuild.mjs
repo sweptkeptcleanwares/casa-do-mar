@@ -94,3 +94,26 @@ function applyTypography(dir){
  }
 }
 applyTypography(root);
+
+// Normalize the shared editorial header after all relaunch and Astro output is assembled.
+// Collection and category links remain in their original shop/home sections and footer.
+function applyMainNavigation(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const loc=path.join(dir,entry.name);
+  if(entry.isDirectory()){applyMainNavigation(loc);continue;}
+  if(!entry.name.endsWith('.html'))continue;
+  const before=fs.readFileSync(loc,'utf8');
+  const route='/'+path.relative(root,loc).replace(/\\/g,'/').replace(/index\.html$/,'');
+  const items=[['/shop/','Shop','nav-shop'],['/journal/','Letters from the Veranda',''],['/about/','About','']];
+  const links=items.map(([href,label,cls])=>'<a href="'+href+'"'+(cls?' class="'+cls+'"':'')+((route===href||(href==='/journal/'&&route.startsWith(href)))?' aria-current="page"':'')+'>'+label+'</a>').join('');
+  let changed=false;
+  let after=before.replace(/<header\b[^>]*>[\s\S]*?<\/header>/gi,h=>{
+   if(!/<nav\b[^>]*aria-label=["']Main navigation["']/i.test(h)&&!/<header\b[^>]*class=["'][^"']*site-header/i.test(h))return h;
+   return h.replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/i,()=>{changed=true;return '<nav class="sk-main-nav" aria-label="Main navigation">'+links+'</nav>'});
+  });
+  if(!changed)continue;
+  after=after.replace(/<style id="sk-mobile-main-nav">[\s\S]*?<\/style>/g,'').replace(/<\/head>/i,"<style id=\"sk-mobile-main-nav\">@media(max-width:760px){\nheader .header-inner{gap:8px;padding-top:20px;padding-bottom:8px}\nheader nav.sk-main-nav,.site-header nav.sk-main-nav{display:grid;grid-template-columns:minmax(44px,1fr) auto minmax(44px,1fr);width:100%;max-width:448px;gap:clamp(4px,2vw,16px);align-items:center;justify-content:normal;margin-inline:auto}\nheader nav.sk-main-nav>a,.site-header nav.sk-main-nav>a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 2px;font-size:clamp(11px,2.8vw,12px);letter-spacing:.045em;line-height:1.3;text-align:center;white-space:nowrap}\nheader nav.sk-main-nav>a:after{bottom:3px}\n}\nheader nav.sk-main-nav>a[aria-current=\"page\"]{color:var(--atlantic,var(--sea-deep,#233c50));text-decoration:underline;text-underline-offset:5px}</style>\n</head>");
+  fs.writeFileSync(loc,after);
+ }
+}
+applyMainNavigation(root);
