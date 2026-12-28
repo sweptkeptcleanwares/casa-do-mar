@@ -1,11 +1,13 @@
 /* Swept & Kept — shared editorial typography.
    Loaded last by the production build so every route uses the same type system.
-   Cormorant and DM Sans are the existing locally hosted fonts. */
+   Approved: Cormorant Garamond, Baskervville, and DM Sans. Existing local Cormorant is a fallback. */
+@import url("https://fonts.googleapis.com/css2?family=Baskervville:ital@0;1&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&display=swap");
 @font-face{font-family:Cormorant;src:url("/relaunch/assets/cormorant-regular.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:Cormorant;src:url("/relaunch/assets/cormorant-italic.woff") format("woff");font-style:italic;font-weight:400;font-display:swap}
 @font-face{font-family:"DM Sans";src:url("/relaunch/assets/dm-sans.woff") format("woff");font-style:normal;font-weight:400;font-display:swap}
 :root{
-  --serif:Cormorant,Georgia,serif;
+  --serif:'Cormorant Garamond',Cormorant,Georgia,serif;
+  --reading:'Baskervville',Georgia,serif;
   --sans:"DM Sans",Arial,sans-serif;
   --type-display:clamp(3.55rem,6.7vw,7.1rem);
   --type-page:clamp(2.85rem,5.5vw,5.6rem);
@@ -25,15 +27,15 @@
 html{font-size:100%}
 body{font-family:var(--sans);font-size:var(--type-body);line-height:1.7;font-weight:400}
 button,input,select,textarea{font-family:var(--sans)}
-h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:400;font-style:normal;letter-spacing:var(--type-heading-tracking);line-height:1.12;overflow-wrap:break-word}
+h1,h2,h3,h4,h5,h6{font-family:var(--serif);font-weight:300;font-style:normal;letter-spacing:var(--type-heading-tracking);line-height:1.12;overflow-wrap:break-word}
 h1{font-size:var(--type-page)}
 h2{font-size:var(--type-section)}
 h3{font-size:var(--type-card)}
-.hero h1{font-size:var(--type-display);line-height:1.04}
-.shop-intro h1,.archive-intro h1,.letter-head h1,.article-header h1,.about h1{font-family:var(--serif);font-size:var(--type-page);font-weight:400;font-style:normal;line-height:1.1;letter-spacing:var(--type-heading-tracking)}
+.hero h1{font-size:var(--type-display);font-weight:300;line-height:1.04}
+.shop-intro h1,.archive-intro h1,.letter-head h1,.article-header h1,.about h1{font-family:var(--serif);font-size:var(--type-page);font-weight:300;font-style:normal;line-height:1.1;letter-spacing:var(--type-heading-tracking)}
 .section-head h2,.feature h2,.about-copy h2{font-size:var(--type-section);line-height:1.1}
 .category-caption h3,.journal-card h3,.featured-letter h3,#journal .featured-letter h3,.archive-card h2,.entry h2{font-family:var(--serif);font-size:var(--type-card);font-style:normal;font-weight:400;line-height:1.14;letter-spacing:var(--type-heading-tracking);overflow-wrap:break-word}
-.catalog-card h3,.product-card h2{font-family:var(--serif);font-size:var(--type-product);font-style:normal;font-weight:400;line-height:1.15;letter-spacing:0}
+.catalog-card h3,.product-card h2{font-family:var(--serif);font-size:var(--type-product);font-style:normal;font-weight:500;line-height:1.15;letter-spacing:0}
 .editorial-grid h3,.collections-menu-card>span{font-family:var(--serif);font-weight:400;line-height:1.15;letter-spacing:-.015em}
 .wordmark,.site-header .wordmark{font-family:var(--serif);font-weight:400;font-size:2.9rem;line-height:.95;letter-spacing:-.06em;text-transform:none}
 .wordmark i,.wordmark em{font-family:var(--serif);font-style:italic}
@@ -50,7 +52,8 @@ nav a.nav-shop{font-weight:600}
 .catalog-price,.price{font-variant-numeric:tabular-nums;letter-spacing:0}
 .hero-copy>p:not(.kicker),.section-head>p,.shop-intro p:not(.kicker),.archive-intro p:not(.kicker),.about p:not(.salut){font-family:var(--sans);font-size:var(--type-body);line-height:1.7}
 .letter-head .subtitle,.about .salut{font-family:var(--serif);font-style:italic;font-size:var(--type-subtitle);line-height:1.35}
-.letter-body,.article-body,.about{font-family:var(--sans);font-size:var(--type-reading);line-height:1.85}
+.letter-body,.article-body{font-family:var(--reading);font-size:var(--type-reading);line-height:1.85}
+.about{font-family:var(--sans);font-size:var(--type-reading);line-height:1.85}
 .letter-body h2,.article-body h2{font-family:var(--serif);font-size:var(--type-article-section);font-weight:400;font-style:normal;line-height:1.14;text-transform:none;letter-spacing:var(--type-heading-tracking)}
 .letter-body h3,.article-body h3{font-family:var(--serif);font-size:clamp(1.65rem,2.7vw,2.25rem);line-height:1.18}
 .letter-body p,.article-body p{line-height:inherit}
@@ -71,3 +74,11 @@ nav a.nav-shop{font-weight:600}
  .letter-body,.article-body,.about{line-height:1.78}
  .footer-identity .wordmark,.footer-word{font-size:2.8rem}
 }
+
+/* Explicit role refinements: serif editorial prose, sans UI, regular italic tagline. */
+.hero h1 i,.hero h1 em,.footer-tagline,.footer-line,.letter-head .subtitle{font-family:var(--serif);font-style:italic;font-weight:400}
+.letter-body,.article-body{font-size:clamp(1.0625rem,1.25vw,1.125rem);line-height:1.75}
+.letter-body .letter-credit,.letter-body figcaption,.article-body figcaption,.letter-body .letter-back,.article-body .back-link{font-family:var(--sans)}
+.letter-body h2,.article-body h2,.letter-body h3,.article-body h3{font-family:var(--serif);font-weight:300}
+.catalog-card h3,.product-card h2{font-weight:500}
+.catalog-price,.price{font-family:var(--sans)}
