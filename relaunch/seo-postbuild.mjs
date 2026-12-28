@@ -117,3 +117,20 @@ function applyMainNavigation(dir){
  }
 }
 applyMainNavigation(root);
+
+ // Correct only legacy customer-care identity copy after the Pages overlay.
+function correctCustomerCareIdentity(dir){
+ for(const entry of fs.readdirSync(dir,{withFileTypes:true})){
+  const loc=path.join(dir,entry.name);
+  if(entry.isDirectory()){correctCustomerCareIdentity(loc);continue;}
+  if(!entry.name.endsWith('.html'))continue;
+  const route=path.relative(root,loc).split(path.sep).join('/');
+  if(!route.startsWith('policies/'))continue;
+  const before=fs.readFileSync(loc,'utf8');
+  const after=before
+   .replace(/<footer\b[^>]*>[\s\S]*?<\/footer>/gi,footer=>footer.replace(/swept today, kept all week\./gi,'The art of keeping home.'))
+   .replace(/<strong>Swept (?:&amp;|&) Kept (?:–|—|&ndash;|&mdash;|-) Cleanwares<\/strong>/g,'<strong>Swept &amp; Kept</strong>');
+  if(after!==before)fs.writeFileSync(loc,after);
+ }
+}
+correctCustomerCareIdentity(root);
