@@ -72,9 +72,9 @@ const oldPaths=[...old.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>new URL(decode(m
  // the eight explicitly approved, unchanged retired-article redirects from Git.
 const retired=new Set(['/journal/a-clean-home-paws-and-all/','/journal/a-portuguese-house-smells-like/','/journal/five-portuguese-coast-room-mists/','/journal/how-to-keep-grout-white/','/journal/the-lemon-season/','/journal/the-little-art-of-dusting/','/journal/the-sunday-reset/','/journal/white-walls-blue-tiles/']);
 const existingRedirects=fs.existsSync(path.join(root,'_redirects'))?load('_redirects').split(/\r?\n/):[];
-const keepRedirects=existingRedirects.filter(l=>{const from=l.trim().split(/\s+/)[0];return from&&from!=='/journal/'&&from!=='/journal'&&!retired.has(from)});
+const keepRedirects=existingRedirects.filter(l=>{const from=l.trim().split(/\s+/)[0];return from&&from!=='/journal/'&&from!=='/journal'&&from!=='/contact'&&from!=='/contact/'&&!retired.has(from)});
 for(const p of retired){if(fs.existsSync(path.join(root,p.slice(1)+'index.html')))throw Error('Retired article unexpectedly present in build: '+p)}
-save('_redirects',[...keepRedirects,'/journal /journal/ 301',...Array.from(retired,p=>p+' / 302')].join('\n')+'\n');
+save('_redirects',[...keepRedirects,'/contact /policies/contact/ 301','/contact/ /policies/contact/ 301','/journal /journal/ 301',...Array.from(retired,p=>p+' / 302')].join('\n')+'\n');
 const routes=[...new Set(['/','/shop/','/journal/','/about/','/press/',...oldPaths,...articles.map(a=>new URL(a.url).pathname)])].filter(p=>!retired.has(p));
 const paths=routes.filter(p=>{const f=path.join(root,p.replace(/^\//,'')+'index.html');if(!fs.existsSync(f)){if(!process.argv.includes('--fixture'))throw Error('Existing sitemap route absent from build; stop deployment: '+p);console.warn('Fixture omits route:',p);return false}const html=fs.readFileSync(f,'utf8');return ![...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>attrs(m[0])).some(a=>a.name?.toLowerCase()==='robots'&&/noindex/i.test(a.content||''))});
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+paths.map(p=>'  <url><loc>'+esc(site+p)+'</loc></url>').join('\n')+'\n</urlset>\n');
