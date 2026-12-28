@@ -1,9 +1,43 @@
 ---
 import Base from '../../layouts/Base.astro';
 ---
-<Base title="Contact & Customer Care — Swept & Kept" description="Contact Swept & Kept for product, order, shipping and return questions.">
-  <article class="policy-page">
-    <header class="article-header"><h1>Contact &amp; Customer Care</h1></header>
-    <div class="article-body"><p><strong>Swept &amp; Kept – Cleanwares</strong></p><p>Customer care: <a href="mailto:hello@sweptkept.com">hello@sweptkept.com</a></p><p>For help with an order, shipping, a return or product questions, please include your order number where applicable. You may also use our <a href="https://sweptandkept.myshopify.com/pages/contact">contact form</a>.</p><p>Journal: <a href="https://sweptkept.com">sweptkept.com</a></p></div>
+<Base title="Contact & Customer Care — Swept & Kept" description="Contact Swept & Kept for order, delivery, product and partnership inquiries.">
+  <article class="sk-contact" aria-labelledby="contact-title">
+    <div class="sk-contact-intro">
+      <div class="sk-contact-copy">
+        <h1 id="contact-title">Let’s talk.</h1>
+        <p>Have a question about your order, a delivery, one of our homewares or cleanwares, or a potential collaboration? We’d love to hear from you.</p>
+        <a class="sk-contact-email" href="mailto:hello@sweptkept.com">hello@sweptkept.com</a>
+        <a class="sk-contact-button" href="https://sweptandkept.myshopify.com/pages/contact">Send us a note</a>
+        <p class="sk-contact-note">If you’ve placed an order, please include your order number.</p>
+      </div>
+      <figure class="sk-contact-photo"><img src="/relaunch/assets/heritage.webp" alt="Portuguese-inspired courtyard with limewashed walls, blue hydrangeas and warm coastal light" width="800" height="1000" fetchpriority="high" /></figure>
+    </div>
+    <section class="sk-contact-help" aria-label="Customer care">
+      <div><h2>Order help</h2><p>Questions about delivery or an item you’ve received?</p><a href="/policies/shipping-policy/">Shipping &amp; delivery</a><a href="/policies/refund-policy/">Returns &amp; refunds</a></div>
+      <div><h2>Products &amp; partnerships</h2><p>We’re happy to hear your product questions and thoughtful collaboration ideas.</p><a href="/press/">Press &amp; partnerships</a><a href="/journal/">Letters from the Veranda</a></div>
+    </section>
+    <p class="sk-contact-private">Please don’t include payment information or passwords in your message.</p>
   </article>
 </Base>
+<style>
+  :global(main:has(.sk-contact)){max-width:1160px;width:100%;padding-inline:clamp(20px,4vw,50px)}
+  .sk-contact{color:#233c50;padding:clamp(28px,5vw,64px) 0 clamp(40px,6vw,78px);font-family:var(--sans,system-ui,sans-serif)}
+  .sk-contact-intro{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:center;gap:clamp(32px,7vw,100px)}
+  .sk-contact-copy{min-width:0}
+  .sk-contact h1{font-family:var(--serif,Georgia,serif);font-size:clamp(3rem,6.6vw,5.8rem);line-height:1.02;font-weight:400;margin:0 0 22px;color:#233c50;text-wrap:balance}
+  .sk-contact-copy p{font-size:1rem;line-height:1.75;max-width:38rem;margin:0 0 20px}
+  .sk-contact-email{color:inherit;display:block;width:fit-content;max-width:100%;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:5px;margin-bottom:26px;font-size:clamp(1rem,1.8vw,1.18rem)}
+  .sk-contact-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 30px;background:#233c50;color:#f5f1e8;text-decoration:none;font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid #233c50}
+  .sk-contact-button:hover{background:#f5f1e8;color:#233c50}
+  .sk-contact a:focus-visible{outline:2px solid #233c50;outline-offset:4px}
+  .sk-contact-copy .sk-contact-note{font-size:.9rem;margin-top:18px;margin-bottom:0}
+  .sk-contact-photo{margin:0;min-width:0}
+  .sk-contact-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center;background:#d8cbb7}
+  .sk-contact-help{margin-top:clamp(36px,6vw,70px);border-top:1px solid #d8cbb7;border-bottom:1px solid #d8cbb7;padding:28px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 60px}
+  .sk-contact-help h2{font-family:var(--serif,Georgia,serif);font-size:clamp(1.6rem,3vw,2rem);font-weight:400;margin:0 0 8px;color:#233c50}
+  .sk-contact-help p{font-size:.95rem;line-height:1.65;margin:0 0 12px}
+  .sk-contact-help a{display:block;width:fit-content;color:inherit;min-height:44px;padding:9px 0;text-decoration:underline;text-underline-offset:4px;font-size:.9rem;line-height:1.5}
+  .sk-contact-private{font-size:.85rem;line-height:1.55;margin-top:20px}
+  @media(max-width:760px){.sk-contact-intro{grid-template-columns:1fr;gap:28px}.sk-contact-photo img{aspect-ratio:16/10}.sk-contact-help{grid-template-columns:1fr;gap:24px}.sk-contact-button{width:100%}.sk-contact h1{margin-bottom:16px}}
+</style>
