@@ -7,6 +7,6 @@ export const SITE = {
 
 export const NAV = [
   { label: 'Shop', href: '/shop' },
-  { label: 'Letters from the Veranda', href: '/#journal' },
+  { label: 'Letters from the Varanda', href: '/#journal' },
   { label: 'About', href: '/about' },
 ];
